@@ -1,7 +1,3 @@
-# Docs
-***
-
-
 ## Query
 `/{placeId}`
 
@@ -10,10 +6,12 @@
 `/{placeId}/{linkCode}`
 #
 `/{placeIdAndGameInstanceId_32Bit}` (32-bit)
+
+`/{placeIdAndLinkCode_32Bit}` (32-bit)
 ```js
-const encode32Bit=(placeId,gameInstanceId,b=Buffer.alloc(24))=>(
+const encode32Bit=(placeId,code,b=Buffer.alloc(24))=>(
   b.writeBigUInt64LE(BigInt(placeId)),
-  b.write(gameInstanceId.replace(/-/g,''),8,'hex'),
+  b.write(code.replace(/-/g,''),8,'hex'),
   b.toString('base64url')
 );
 ```
