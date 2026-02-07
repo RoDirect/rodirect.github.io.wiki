@@ -13,7 +13,14 @@ const encode32Bit=(placeId,code,b=Buffer.alloc(24))=>(
   b.writeBigUInt64LE(BigInt(placeId)),
   b.write(code.replace(/-/g,''),8,'hex'),
   b.toString('base64url')
-);
+); // NodeJS
+```
+```js
+var encode32Bit=(placeId,code,b=new Uint8Array(24))=>(
+  new DataView(b.buffer).setBigUint64(0,BigInt(placeId),!0),
+  b.subarray(8).setFromHex(code.replace(/-/g,'')),
+  b.toBase64({alphabet:"base64url",omitPadding:!0})
+); // JS
 ```
 
 ## ?Parameters&
